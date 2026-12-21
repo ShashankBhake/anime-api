@@ -6,15 +6,14 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 # System deps:
-# - botan3/botan-cli for anime.sh crypto steps
-# - curl/coreutils/sed/grep/dd/od for the shell script
+# - curl/coreutils/sed/grep/gawk for anime.sh
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        botan \
         curl \
         coreutils \
         grep \
         sed \
+        gawk \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .

@@ -2,7 +2,29 @@
 
 ## Overview
 
-Search for anime titles, retrieve episode lists, get detailed metadata, and get playback URLs. Supports both **subbed** and **dubbed** versions.
+Search for anime titles, retrieve episode lists, get detailed metadata (via AniList), and get direct HLS/MP4 playback URLs (via `miruro.cx`, aligned with `ani-cli` v5.2.4 — no embeds, no `botan`, no captcha). Supports both **subbed** and **dubbed** versions, VTT subtitles, and a CORS-enabled `/stream` HLS proxy.
+
+## Cloudflare Worker (Recommended)
+
+The JavaScript Worker lives in `src/` with zero runtime dependencies:
+
+- `src/index.js` — router & CORS handling
+- `src/miruro.js` — `miruro.cx` scraping & MAL ID resolution
+- `src/devalue.js` — zero-`eval` SvelteKit hydration parser
+- `src/anilist.js` — AniList GraphQL metadata & batch thumbnails
+- `src/proxy.js` — `/stream` proxy with `.m3u8` URI rewriting and `Origin`/`Referer`/`Range` forwarding
+
+```bash
+npm test              # run unit tests
+npm run dev           # run locally with wrangler
+npm run deploy        # deploy to Cloudflare Workers
+```
+
+After deploying, set `NEXT_PUBLIC_ALLANIME_API_URL=https://<your-worker>.workers.dev` in `weebflow`.
+
+## Flask + Shell API (Legacy)
+
+`app.py` and `anime.sh` are also updated for `miruro.cx` and AniList (no longer requires `botan` or `ALLANIME_COOKIE`; `MONGODB_URI` is optional).
 
 ## Endpoints
 

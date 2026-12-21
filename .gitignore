@@ -56,4 +56,8 @@ coverage.xml
 
 # Others
 *.bak
-*.tmp 
+*.tmp
+
+# Node / Cloudflare Workers
+node_modules/
+.wrangler/

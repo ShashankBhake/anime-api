@@ -1,0 +1,10 @@
+name = "anime-api"
+main = "src/index.js"
+compatibility_date = "2025-12-01"
+
+[vars]
+MIRURO_BASE_URL = "https://miruro.cx"
+
+[[kv_namespaces]]
+binding = "ANIME_CACHE"
+id = "cdb11270276b4a19a139ae1aeb1f3d3c"

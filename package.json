@@ -1,0 +1,15 @@
+{
+  "name": "anime-api-worker",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker API serving direct HLS/MP4 anime streams via miruro.cx and metadata via AniList.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/worker.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "^3.99.0"
+  }
+}
